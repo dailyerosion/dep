@@ -46,7 +46,7 @@ KNOBS = {
     "CLIMATE_SCENARIO": 0,
 }
 
-YEARS = 2026 - 2007 + 1
+YEARS = 2027 - 2007 + 1
 SOILFY = 2025
 SOILCOL = f"SOL_FY_{SOILFY}"
 # These are tied to ACPF version being used
@@ -106,7 +106,7 @@ def fillout_codes(df: pd.DataFrame):
     if KNOBS["CONSTANT_LANDUSE"] is None:
         s = df[ROTATION_FIELD].str
         # Careful here with the proper repeats forward and backward in time
-        df["landuse"] = s[1] + s[0] + s[1] + s[:] + s[-2] + s[-1]
+        df["landuse"] = s[1] + s[0] + s[1] + s[:] + s[-2] + s[-1] + s[-2]
         if any(df["landuse"].str.len() != YEARS):
             raise ValueError(f"landuse is not {YEARS} chars")
     else:
@@ -114,7 +114,7 @@ def fillout_codes(df: pd.DataFrame):
     if KNOBS["CONSTANT_MANAGEMENT"] is None:
         s = df[MANAGEMENT_FIELD].str
         # Careful here with the proper repeats forward and backward in time
-        df["management"] = s[1] + s[0] + s[1] + s[:] + s[-2] + s[-1]
+        df["management"] = s[1] + s[0] + s[1] + s[:] + s[-2] + s[-1] + s[-2]
         if any(df["management"].str.len() != YEARS):
             raise ValueError(f"management is not {YEARS} chars")
     else:

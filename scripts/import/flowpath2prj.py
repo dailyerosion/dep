@@ -49,7 +49,7 @@ from dailyerosion.util import load_scenarios
 
 LOG = logger()
 MISSED_SOILS = {}
-YEARS = 2026 - 2006
+YEARS = 2027 - 2006
 # WEPP can not handle a zero slope, so we ensure that all slopes are >= 0.3%
 MIN_SLOPE = 0.003
 
