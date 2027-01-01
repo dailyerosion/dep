@@ -105,7 +105,7 @@ def do_rotation(scenario, zone, rotfn, landuse: str, management: str):
     # Special hack for forest
     if landuse[0] == "F" and len(set(landuse)) == 1:
         data["initcond"] = FOREST[management[0]]
-        for i in range(1, YEARS):
+        for i in range(1, YEARS + 1):
             # Reset roughness each year
             data["yearly"] += (
                 f"1 2 {i} 1 Tillage OpCropDef.Old_6807 {{0.001, 2}}\n"
