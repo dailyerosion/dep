@@ -49,7 +49,7 @@ from dailyerosion.util import load_scenarios
 
 LOG = logger()
 MISSED_SOILS = {}
-YEARS = 2026 - 2006
+YEARS = 2027 - 2006
 # WEPP can not handle a zero slope, so we ensure that all slopes are >= 0.3%
 MIN_SLOPE = 0.003
 
@@ -105,7 +105,7 @@ def do_rotation(scenario, zone, rotfn, landuse: str, management: str):
     # Special hack for forest
     if landuse[0] == "F" and len(set(landuse)) == 1:
         data["initcond"] = FOREST[management[0]]
-        for i in range(1, YEARS):
+        for i in range(1, YEARS + 1):
             # Reset roughness each year
             data["yearly"] += (
                 f"1 2 {i} 1 Tillage OpCropDef.Old_6807 {{0.001, 2}}\n"
