@@ -4,6 +4,8 @@ dependencies:
   - coverage
   # reading rasters
   - gdal
+  # Some current conda-forge pain
+  - jasper<4.3
   - pyshp
   - tqdm
   - pandas
